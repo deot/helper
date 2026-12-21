@@ -1,5 +1,13 @@
 # @deot/helper-device ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: fix ssr crash and improve ua detection ([23d89a1](https://github.com/deot/helper/commit/23d89a17a40807d0f4be5ae0707ebbe95a661dee))
+
 ## v1.1.3
 
 _2023-11-22_

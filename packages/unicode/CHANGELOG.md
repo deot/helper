@@ -1,5 +1,13 @@
 # @deot/helper-unicode ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: keep the leading BOM, detect zlib by header rule and fall back to legacy ([0bf24d1](https://github.com/deot/helper/commit/0bf24d1b862852098bc8bbb4db9d571bcc2a3d04))
+
 ## v1.1.4
 
 _2025-03-28_

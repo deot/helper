@@ -1,5 +1,13 @@
 # @deot/helper-fp ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Updates
+
+- refactor: move task classes to scheduler and fix bugs ([5a952a0](https://github.com/deot/helper/commit/5a952a0afae7ba197d7d64c4948c439128b7e6c3))
+
 ## v1.1.6
 
 _2026-09-24_

@@ -1,5 +1,15 @@
 # @deot/helper-cache ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: fix edge-case bugs in cookie, storage and indexed-db ([9560668](https://github.com/deot/helper/commit/9560668df87df611ee9cdeb6993eb6b102039d01))
+- fix(utils): drop stale exports map pointing to missing cjs build ([a2b9ee0](https://github.com/deot/helper/commit/a2b9ee0580374cfc69020db33ce771f524c3c53d))
+- fix(utils): fix edge-case bugs and improve typings ([24c388c](https://github.com/deot/helper/commit/24c388ca9c9220f5015f66579aaccbcad3391e85))
+
 ## v1.1.11
 
 _2026-09-24_

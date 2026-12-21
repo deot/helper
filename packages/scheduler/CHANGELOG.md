@@ -1,5 +1,17 @@
 # @deot/helper-scheduler ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix(emitter): fix skipped callbacks, once unbinding and prototype key collisions ([bff65ce](https://github.com/deot/helper/commit/bff65cee269e45b2ae10f01bb854d2b8eb497f25))
+
+### Updates
+
+- refactor: take over task classes from fp and fix bugs ([585163e](https://github.com/deot/helper/commit/585163e699741a76a9ba12ab11e47cfa21c71ca6))
+
 ## v1.1.9
 
 _2026-09-24_

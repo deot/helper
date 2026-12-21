@@ -1,5 +1,13 @@
 # @deot/helper-dom ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: fix edge-case bugs and loosen element types ([baf51f1](https://github.com/deot/helper/commit/baf51f196ef9591a6713b2c76bb5aab3477e151b))
+
 ## v1.1.7
 
 _2026-10-31_

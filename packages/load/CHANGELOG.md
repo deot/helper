@@ -1,5 +1,13 @@
 # @deot/helper-load ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: fix stale caches and failure handling, add attrs and image retry ([5881289](https://github.com/deot/helper/commit/5881289908ea6c31b458161af9d5ccd2aadccbf2))
+
 ## v1.1.3
 
 _2023-11-22_

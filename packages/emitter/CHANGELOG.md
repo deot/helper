@@ -1,5 +1,13 @@
 # @deot/helper-emitter ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: fix skipped callbacks, once unbinding and prototype key collisions ([bff65ce](https://github.com/deot/helper/commit/bff65cee269e45b2ae10f01bb854d2b8eb497f25))
+
 ## v1.1.3
 
 _2023-11-22_

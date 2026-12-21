@@ -1,5 +1,15 @@
 # @deot/helper-route ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: unify query splitting of get and parse, fix edge-case bugs ([5a13305](https://github.com/deot/helper/commit/5a133054f66854b5c961a0b8a3c4bc65010ab8de))
+- fix(utils): drop stale exports map pointing to missing cjs build ([a2b9ee0](https://github.com/deot/helper/commit/a2b9ee0580374cfc69020db33ce771f524c3c53d))
+- fix(utils): fix edge-case bugs and improve typings ([24c388c](https://github.com/deot/helper/commit/24c388ca9c9220f5015f66579aaccbcad3391e85))
+
 ## v1.1.10
 
 _2026-09-24_

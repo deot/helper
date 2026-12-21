@@ -1,5 +1,13 @@
 # @deot/helper-shared ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: use setTimeout return type so dts build succeeds ([d3296e1](https://github.com/deot/helper/commit/d3296e125920adc05edf01a0d4188dd46a4b33ad))
+
 ## v1.1.3
 
 _2023-11-22_

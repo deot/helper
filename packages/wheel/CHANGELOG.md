@@ -1,5 +1,13 @@
 # @deot/helper-wheel ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: drop normalize-wheel, hold the parent only within a gesture, isolate listeners, add decay ([3f863c4](https://github.com/deot/helper/commit/3f863c4b11fd64cc0b5ea86b0448112e05cea676))
+
 ## v1.1.9
 
 _2026-11-03_

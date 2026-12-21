@@ -1,5 +1,13 @@
 # @deot/helper-resize ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: share state per element, dedupe listeners and isolate errors ([8841638](https://github.com/deot/helper/commit/8841638854b824032689f1dd22a766c233d6fa93))
+
 ## v1.1.6
 
 _2026-10-07_

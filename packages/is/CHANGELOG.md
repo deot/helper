@@ -1,5 +1,13 @@
 # @deot/helper-is ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Features
+
+- feat: add type guards and new predicates, widen nil and blob ([ed213fb](https://github.com/deot/helper/commit/ed213fbd13d115eb2bfaaea190b04c1358955c45))
+
 ## v1.1.3
 
 _2023-11-22_

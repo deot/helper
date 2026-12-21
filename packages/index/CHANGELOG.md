@@ -1,5 +1,35 @@
 # @deot/helper ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix(cache): fix edge-case bugs in cookie, storage and indexed-db ([9560668](https://github.com/deot/helper/commit/9560668df87df611ee9cdeb6993eb6b102039d01))
+- fix(utils): drop stale exports map pointing to missing cjs build ([a2b9ee0](https://github.com/deot/helper/commit/a2b9ee0580374cfc69020db33ce771f524c3c53d))
+- fix(utils): fix edge-case bugs and improve typings ([24c388c](https://github.com/deot/helper/commit/24c388ca9c9220f5015f66579aaccbcad3391e85))
+- fix(device): fix ssr crash and improve ua detection ([23d89a1](https://github.com/deot/helper/commit/23d89a17a40807d0f4be5ae0707ebbe95a661dee))
+- fix(dom): fix edge-case bugs and loosen element types ([baf51f1](https://github.com/deot/helper/commit/baf51f196ef9591a6713b2c76bb5aab3477e151b))
+- fix(emitter): fix skipped callbacks, once unbinding and prototype key collisions ([bff65ce](https://github.com/deot/helper/commit/bff65cee269e45b2ae10f01bb854d2b8eb497f25))
+- fix(load): fix stale caches and failure handling, add attrs and image retry ([5881289](https://github.com/deot/helper/commit/5881289908ea6c31b458161af9d5ccd2aadccbf2))
+- fix(resize): share state per element, dedupe listeners and isolate errors ([8841638](https://github.com/deot/helper/commit/8841638854b824032689f1dd22a766c233d6fa93))
+- fix(route): unify query splitting of get and parse, fix edge-case bugs ([5a13305](https://github.com/deot/helper/commit/5a133054f66854b5c961a0b8a3c4bc65010ab8de))
+- fix(shared): use setTimeout return type so dts build succeeds ([d3296e1](https://github.com/deot/helper/commit/d3296e125920adc05edf01a0d4188dd46a4b33ad))
+- fix(unicode): keep the leading BOM, detect zlib by header rule and fall back to legacy ([0bf24d1](https://github.com/deot/helper/commit/0bf24d1b862852098bc8bbb4db9d571bcc2a3d04))
+- fix(validator): combine built-in checks, unify sync and async results, fix regexps ([251cd68](https://github.com/deot/helper/commit/251cd682dc724113b014b9bef0e61e35703ee41e))
+- fix(wheel): drop normalize-wheel, hold the parent only within a gesture, isolate listeners, add decay ([3f863c4](https://github.com/deot/helper/commit/3f863c4b11fd64cc0b5ea86b0448112e05cea676))
+
+### Features
+
+- feat: re-export CancelError and isCancelError, mark side-effect free ([545e2d3](https://github.com/deot/helper/commit/545e2d37c25fc4a3a8dcff1b65193b643798fd9b))
+- feat(is): add type guards and new predicates, widen nil and blob ([ed213fb](https://github.com/deot/helper/commit/ed213fbd13d115eb2bfaaea190b04c1358955c45))
+
+### Updates
+
+- refactor(fp): move task classes to scheduler and fix bugs ([5a952a0](https://github.com/deot/helper/commit/5a952a0afae7ba197d7d64c4948c439128b7e6c3))
+- refactor(scheduler): take over task classes from fp and fix bugs ([585163e](https://github.com/deot/helper/commit/585163e699741a76a9ba12ab11e47cfa21c71ca6))
+
 ## v1.1.24
 
 _2026-11-03_

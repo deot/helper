@@ -1,5 +1,13 @@
 # @deot/helper-validator ChangeLog
 
+## v1.2.0
+
+_2026-12-21_
+
+### Bugfixes
+
+- fix: combine built-in checks, unify sync and async results, fix regexps ([251cd68](https://github.com/deot/helper/commit/251cd682dc724113b014b9bef0e61e35703ee41e))
+
 ## v1.1.4
 
 _2025-01-10_
