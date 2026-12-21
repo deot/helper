@@ -242,25 +242,9 @@ await target; // 42；同一对象同时保留业务属性与 then/catch/finally
 | --- | --- | --- |
 | `callback` | `FrameRequestCallback` | `number` |
 
-#### `raf(callback)`
-
-`rAF()` 的兼容别名，已弃用；新代码使用 `rAF()`
-
-| 参数 | 类型 | 返回值 |
-| --- | --- | --- |
-| `callback` | `FrameRequestCallback` | `number` |
-
 #### `cAF(id)`
 
 取消动画帧或回退定时器
-
-| 参数 | 类型 | 返回值 |
-| --- | --- | --- |
-| `id` | `number` | `void` |
-
-#### `caf(id)`
-
-`cAF()` 的兼容别名，已弃用；新代码使用 `cAF()`
 
 | 参数 | 类型 | 返回值 |
 | --- | --- | --- |
@@ -274,25 +258,9 @@ await target; // 42；同一对象同时保留业务属性与 then/catch/finally
 | --- | --- | --- |
 | `callback` / `options` | `IdleRequestCallback` / `IdleRequestOptions` | `any` |
 
-#### `ric(...)`
-
-`rIC()` 的兼容别名，已弃用；新代码使用 `rIC()`
-
-| 参数 | 类型 | 返回值 |
-| --- | --- | --- |
-| `callback` / `options` | `IdleRequestCallback` / `IdleRequestOptions` | `any` |
-
 #### `cIC(id)`
 
 取消空闲回调或回退定时器
-
-| 参数 | 类型 | 返回值 |
-| --- | --- | --- |
-| `id` | `number` | `void` |
-
-#### `cic(id)`
-
-`cIC()` 的兼容别名，已弃用；新代码使用 `cIC()`
 
 | 参数 | 类型 | 返回值 |
 | --- | --- | --- |

@@ -22,7 +22,7 @@ describe('parallel.ts', () => {
 		expect(count).not.toBe(record);
 
 		// 暂停
-		current.pasue();
+		current.pause();
 		record = count;
 		await sleep(20);
 		// task细粒度中断，可能只中断task下的某个任务
@@ -111,7 +111,7 @@ describe('parallel.ts', () => {
 		expect(count).not.toBe(record);
 
 		// 暂停
-		await current.pasue();
+		await current.pause();
 		record = count;
 		await sleep(20);
 		expect(record).toBe(count);

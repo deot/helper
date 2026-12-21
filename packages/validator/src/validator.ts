@@ -52,11 +52,6 @@ export interface ValidatorRule {
 }
 
 export type ValidatorMultipleRule = ValidatorRule | Validate | Pattern | boolean;
-
-/**
- * @deprecated 拼写错误，请使用 `ValidatorMultipleRule`
- */
-export type ValidatorMutipleRule = ValidatorMultipleRule;
 export type ValidatorRules = Record<string, ValidatorMultipleRule | ValidatorMultipleRule[]>;
 
 const hasOwn = (target: object, key: string) => Object.prototype.hasOwnProperty.call(target, key);

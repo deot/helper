@@ -69,14 +69,6 @@ export class Task<T = any> {
 				});
 	}
 
-	/**
-	 * @deprecated 拼写错误，使用`pauser`
-	 * @returns ~
-	 */
-	get pasuer() {
-		return this.pauser;
-	}
-
 	private derive(type: DeriveType, fn: Function): Task<any> {
 		let controller: AbortController | undefined;
 		let cancel!: (e: any) => void;
@@ -193,14 +185,6 @@ export class Task<T = any> {
 		}
 
 		return this;
-	}
-
-	/**
-	 * @deprecated 拼写错误，使用`pause`
-	 * @returns ~
-	 */
-	pasue() {
-		return this.pause();
 	}
 
 	// 恢复执行

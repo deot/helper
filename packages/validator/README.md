@@ -258,7 +258,7 @@ const run = async () => {
 | `Transform` | — | `(value: any, context: ValidateContext) => any` | — | 字段校验前的值转换函数类型 |
 | `Validate` | — | `(value: any, context: ValidateContext) => Promise<any> \| boolean \| string \| void` | — | 可单独导入的自定义校验函数类型 |
 | `ValidateError` | `message?` / `value` / `field` / `paths` | `string` / `any` / `string` / `(string \| number)[]` | — | validate reject 的错误项结构 |
-| `ValidatorMultipleRule` | — | `ValidatorRule \| Validate \| RegExp \| string \| boolean` | — | 单条规则支持的简写联合类型；旧名 `ValidatorMutipleRule` 仍可用，已标记废弃 |
+| `ValidatorMultipleRule` | — | `ValidatorRule \| Validate \| RegExp \| string \| boolean` | — | 单条规则支持的简写联合类型 |
 | `ValidatorRules` | — | `Record<string, ValidatorMultipleRule \| ValidatorMultipleRule[]>` | — | 字段到一条或多条规则的映射 |
 
 #### `RuleHelper`

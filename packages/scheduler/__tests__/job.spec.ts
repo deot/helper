@@ -21,10 +21,10 @@ describe('job.ts', () => {
 		expect(count).not.toBe(record);
 	});
 
-	it('pasue', async () => {
+	it('pause', async () => {
 		const record = count;
 
-		current.pasue();
+		current.pause();
 		await sleep(30);
 		expect(count).toBe(record);
 	});
@@ -100,7 +100,7 @@ describe('job.ts', () => {
 		expect(count$).not.toBe(record);
 
 		// 暂停
-		current$.pasue(); // 可能存在正在就
+		current$.pause(); // 可能存在正在就
 		record = count$;
 		await sleep(30);
 		expect(count$).toBe(record);
@@ -346,17 +346,15 @@ describe('job.ts', () => {
 		expect(() => current$.resume()).not.toThrow();
 		expect(current$.start()).toBe(current$);
 		expect(current$.pause()).toBe(current$);
-		expect(current$.pasue()).toBe(current$);
-		expect(current$.isPasue).toBe(true);
-		expect(current$.pasuer).toBe(current$.pauser);
+		expect(current$.isPause).toBe(true);
 		expect(current$.resume()).toBe(current$);
 		expect(current$.restart()).toBe(current$);
 		expect(current$.cancel()).toBe(current$);
 
-		current$.setPasueStatus(true);
+		current$.setPauseStatus(true);
 		expect(current$.isPause).toBe(true);
 		expect(await current$.suspend(1, Promise.resolve())).toBe(1);
 		expect(await current$.suspend(2)).toBe(2);
-		current$.setPasueStatus(false);
+		current$.setPauseStatus(false);
 	});
 });

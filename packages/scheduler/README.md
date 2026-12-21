@@ -771,7 +771,3 @@ onBeforeUnmount(() => parallel?.cancel());
 | `any` |
 
 `ATask` 公开 `isCancel`、`isPause` 状态以及 `pauser` Promise；`_pauser` 是解除暂停时使用的实现回调，不建议业务代码直接调用。
-
-## 兼容说明
-
-早期版本把暂停拼成了 `pasue`。现在统一使用 `pause()` / `isPause` / `pauser` / `setPauseStatus()`，旧拼写（`pasue()`、`isPasue`、`pasuer`、`setPasueStatus()`）保留为 deprecated 别名。

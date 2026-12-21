@@ -175,7 +175,7 @@ describe('task.ts', () => {
 		expect(current.valueOf()).toBe('HELLO TASKS!');
 	});
 
-	it('pasue / resume', async () => {
+	it('pause / resume', async () => {
 		expect.assertions(2);
 		const current = Task.of('Hello Tasks!')
 			.map(R.toUpper)
@@ -191,13 +191,13 @@ describe('task.ts', () => {
 			.start();
 
 		await sleep(10);
-		current.pasue();
+		current.pause();
 
 		await sleep(50);
 		expect(current.isComplete).toBe(false);
 
 		current.resume();
-		current.pasue();
+		current.pause();
 		current.resume();
 
 		await current.value;
@@ -216,7 +216,6 @@ describe('task.ts', () => {
 		const pauser = current.pauser;
 		current.pause();
 		expect(current.pauser).toBe(pauser);
-		expect(current.pasuer).toBe(pauser);
 		expect(current.isPause).toBe(true);
 
 		current.start();
