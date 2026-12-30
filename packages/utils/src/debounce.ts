@@ -46,21 +46,24 @@ export const debounce = <T extends Function>(original: T, wait?: number, options
 		timer = setTimeout(() => {
 			timer = null;
 			if (trailing && invoke) {
-				invoke();
 				// 节流：尾沿执行后继续占用一个时间窗，避免紧随其后的调用立即触发首沿
+				// 先于回调开启，回调内再次调用时才不会多出一个定时器
 				throttle && start();
+				invoke();
 			}
 		}, wait);
 	};
 	const fn = function (this: any, ...args: any[]) {
 		invoke = () => {
-			original.apply(this, args);
+			// 先清空再执行，保留回调内再次排入的调用
 			invoke = null;
+			original.apply(this, args);
 		};
 		if (!wait && throttle) return invoke();
 		if (!timer) {
-			leading && invoke();
+			// 先于首沿开启时间窗，首沿回调内的再次调用进入尾沿
 			start();
+			leading && invoke();
 		} else if (!throttle) {
 			cancel();
 			start();

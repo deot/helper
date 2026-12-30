@@ -124,6 +124,98 @@ describe('debounce.ts', () => {
 		await t.sleep(30);
 	});
 
+	describe('回调内再次调用', () => {
+		beforeEach(() => {
+			vi.useFakeTimers();
+		});
+
+		afterEach(() => {
+			vi.useRealTimers();
+		});
+
+		it('flush', () => {
+			const calls: number[] = [];
+			const debounce = Utils.debounce((v: number) => {
+				calls.push(v);
+				v === 1 && debounce(2);
+			}, 10);
+
+			debounce(1);
+			debounce.flush();
+			expect(calls).toEqual([1]);
+
+			debounce.flush();
+			expect(calls).toEqual([1, 2]);
+
+			debounce.flush(); // 不会再执行
+			vi.advanceTimersByTime(50);
+			expect(calls).toEqual([1, 2]);
+		});
+
+		it('trailing', () => {
+			const calls: number[] = [];
+			const debounce = Utils.debounce((v: number) => {
+				calls.push(v);
+				v === 1 && debounce(2);
+			}, 10);
+
+			debounce(1);
+			vi.advanceTimersByTime(10);
+			expect(calls).toEqual([1]);
+
+			vi.advanceTimersByTime(10);
+			expect(calls).toEqual([1, 2]);
+			expect(vi.getTimerCount()).toBe(0);
+		});
+
+		it('leading', () => {
+			const calls: number[] = [];
+			const debounce = Utils.debounce((v: number) => {
+				calls.push(v);
+				v === 1 && debounce(2);
+			}, 10, { leading: true });
+
+			debounce(1); // 首沿内的调用进入尾沿，不会再次触发首沿
+			expect(calls).toEqual([1]);
+			expect(vi.getTimerCount()).toBe(1);
+
+			vi.advanceTimersByTime(5);
+			debounce(3); // 重新计时
+			vi.advanceTimersByTime(5);
+			expect(calls).toEqual([1]);
+
+			vi.advanceTimersByTime(5);
+			expect(calls).toEqual([1, 3]);
+		});
+
+		it('cancel', () => {
+			const calls: number[] = [];
+			const debounce = Utils.debounce((v: number) => {
+				calls.push(v);
+				debounce(2);
+				debounce.cancel();
+			}, 10);
+
+			debounce(1);
+			vi.advanceTimersByTime(50);
+			expect(calls).toEqual([1]);
+			expect(vi.getTimerCount()).toBe(0);
+		});
+	});
+
+	it('回调抛错后不会重复执行', () => {
+		const calls: number[] = [];
+		const debounce = Utils.debounce((v: number) => {
+			calls.push(v);
+			throw new Error('debounce');
+		}, 10);
+
+		debounce(1);
+		expect(() => debounce.flush()).toThrow('debounce');
+		expect(() => debounce.flush()).not.toThrow();
+		expect(calls).toEqual([1]);
+	});
+
 	it('types', () => {
 		const calls: string[] = [];
 		const options: Utils.DebounceOptions = { leading: true, trailing: false };

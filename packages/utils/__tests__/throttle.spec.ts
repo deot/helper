@@ -127,6 +127,53 @@ describe('throttle.ts', () => {
 		expect(calls).toEqual([1, 3]);
 	});
 
+	describe('回调内再次调用', () => {
+		beforeEach(() => {
+			vi.useFakeTimers();
+		});
+
+		afterEach(() => {
+			vi.useRealTimers();
+		});
+
+		// 上限用于避免异常时无限执行
+		const MAX = 100;
+
+		it('leading + trailing', () => {
+			let count = 0;
+			const throttle = Utils.throttle(() => {
+				++count < MAX && throttle();
+			}, 10);
+
+			throttle();
+			expect(count).toBe(1);
+
+			vi.advanceTimersByTime(50); // 每个时间窗只执行一次
+			expect(count).toBe(6);
+			expect(vi.getTimerCount()).toBe(1);
+
+			throttle.cancel();
+			expect(vi.getTimerCount()).toBe(0);
+		});
+
+		it('leading: false', () => {
+			let count = 0;
+			const throttle = Utils.throttle(() => {
+				++count < MAX && throttle();
+			}, 10, { leading: false });
+
+			throttle();
+			expect(count).toBe(0);
+
+			vi.advanceTimersByTime(50); // 每个时间窗只执行一次，定时器不会叠加
+			expect(count).toBe(5);
+			expect(vi.getTimerCount()).toBe(1);
+
+			throttle.cancel();
+			expect(vi.getTimerCount()).toBe(0);
+		});
+	});
+
 	it('types', () => {
 		const calls: number[] = [];
 		const options: Utils.ThrottleOptions = { leading: true, trailing: false };
