@@ -1,5 +1,13 @@
 # @deot/helper-cache ChangeLog
 
+## v1.2.1
+
+_2026-12-30_
+
+### Bugfixes
+
+- fix(utils): keep calls queued inside debounce and throttle callbacks ([0db334a](https://github.com/deot/helper/commit/0db334aafcce2393faa50ed77b291f237f2f8caf))
+
 ## v1.2.0
 
 _2026-12-21_
