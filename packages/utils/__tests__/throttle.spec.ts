@@ -127,7 +127,7 @@ describe('throttle.ts', () => {
 		expect(calls).toEqual([1, 3]);
 	});
 
-	describe('回调内再次调用', () => {
+	describe('回调内再次调用、取消与抛错', () => {
 		beforeEach(() => {
 			vi.useFakeTimers();
 		});
@@ -171,6 +171,44 @@ describe('throttle.ts', () => {
 
 			throttle.cancel();
 			expect(vi.getTimerCount()).toBe(0);
+		});
+
+		it('cancel', () => {
+			const calls: number[] = [];
+			const throttle = Utils.throttle((v: number) => {
+				calls.push(v);
+				v < 3 && throttle.cancel();
+			}, 10);
+
+			throttle(1); // 首沿回调内取消，时间窗随之结束
+			expect(vi.getTimerCount()).toBe(0);
+
+			throttle(3); // 重新触发首沿
+			expect(calls).toEqual([1, 3]);
+
+			throttle(2); // 尾沿回调内取消
+			vi.advanceTimersByTime(10);
+			expect(calls).toEqual([1, 3, 2]);
+			expect(vi.getTimerCount()).toBe(0);
+
+			throttle(4); // 重新触发首沿
+			expect(calls).toEqual([1, 3, 2, 4]);
+		});
+
+		it('首沿抛错后仍占用时间窗', () => {
+			const calls: number[] = [];
+			const throttle = Utils.throttle((v: number) => {
+				calls.push(v);
+				if (v === 1) throw new Error('throttle');
+			}, 10);
+
+			expect(() => throttle(1)).toThrow('throttle');
+
+			throttle(2); // 进入尾沿，不会立即执行
+			expect(calls).toEqual([1]);
+
+			vi.advanceTimersByTime(10);
+			expect(calls).toEqual([1, 2]);
 		});
 	});
 
